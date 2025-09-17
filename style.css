@@ -1,0 +1,198 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: #548687;
+  text-align: center;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  animation: fadeIn 1s ease-in;
+}
+
+h1 {
+  font-size: 3rem;
+  color: #fff;
+  margin: 2rem 0;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.container {
+  height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.game {
+  height: 60vmin;
+  width: 60vmin;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1rem;
+  transform: scale(0.9);
+  animation: popIn 0.8s ease forwards;
+}
+
+.box {
+  border-radius: 1.5rem;
+  border: none;
+  box-shadow: 0 0 1rem rgba(0, 0, 0, 0.1);
+  font-size: 8vmin;
+  color: #b0413e;
+  background-color: #ffffc7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover Glow */
+.box:hover {
+  transform: scale(1.1);
+  background-color: #fffda3;
+  box-shadow: 0 0 1.5rem rgba(255, 255, 180, 0.8);
+}
+
+/* Pop when clicked */
+.box:active {
+  transform: scale(0.95);
+}
+
+/* Reset / New Game Buttons */
+#reset-btn,
+#new-btn {
+  padding: 1rem 2rem;
+  font-size: 1.25rem;
+  background-color: #191913;
+  color: white;
+  border-radius: 1rem;
+  border: none;
+  margin-top: 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#reset-btn:hover,
+#new-btn:hover {
+  background-color: #333;
+  transform: scale(1.05);
+  box-shadow: 0 0 1rem rgba(0, 0, 0, 0.5);
+}
+
+/* Winner Message */
+.msg-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(25, 25, 25, 0.9);
+  padding: 2rem;
+  border-radius: 1rem;
+  color: #fff;
+  font-size: 2rem;
+  text-align: center;
+  z-index: 10;
+  animation: bounceIn 1s ease;
+}
+
+.hide {
+  display: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+/* Winning Highlight */
+.win-highlight {
+  background-color: #fffd8c !important;
+  animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 10px #ffe600, 0 0 20px #ffd700;
+    transform: scale(1.05);
+  }
+  to {
+    box-shadow: 0 0 25px #ffea00, 0 0 40px #ffc800;
+    transform: scale(1.1);
+  }
+}
+/* Shake effect for draw */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  75% { transform: translateX(-10px); }
+  100% { transform: translateX(0); }
+}
+
+.draw-shake {
+  animation: shake 0.5s;
+}
+body {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    text-align: center;
+    font-family: "Electrolize", sans-serif; /* Use a sci-fi inspired font */
+    animation: fadeIn 1s ease-in;
+}
+
+/* X and O Colors */
+.box {
+    background-color: #2e2e4b;
+    color: #00ffc0; /* Neon green for the X and O text */
+    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.5);
+}
+.box:hover {
+    background-color: #3e3e5b;
+    box-shadow: 0 0 1.5rem #00ffc0; /* Neon glow on hover */
+}
+.x-mark {
+    color: #ff00c8; /* Neon pink for X */
+}
+.o-mark {
+    color: #00e0ff; /* Neon blue for O */
+}
+/* Pop animation when placed */
+@keyframes popMark {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
